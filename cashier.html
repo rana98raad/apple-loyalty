@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7a0c14">
+  <meta name="robots" content="noindex">
+  <title>واجهة الكاشير</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <header><h1 data-shop></h1><p>واجهة الكاشير</p></header>
+  <div id="net" class="banner err" hidden>لا يوجد إنترنت: لا يمكن إضافة أختام أو صرف هدايا.</div>
+  <div id="msg" class="banner" role="status" hidden></div>
+
+  <form id="login" class="card stack">
+    <label for="pin"><strong>رمز الدخول</strong></label>
+    <input id="pin" type="password" autocomplete="current-password" required>
+    <button>دخول</button>
+  </form>
+
+  <div id="app" class="stack" hidden>
+    <section id="scanner" class="card stack">
+      <div id="reader"></div>
+      <button id="scanBtn" type="button">📷 مسح رمز الزبون</button>
+      <form id="manual" class="stack">
+        <input id="manualId" placeholder="XX-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" aria-label="رقم البطاقة">
+        <button class="ghost">بحث يدوي</button>
+      </form>
+    </section>
+
+    <section id="customer" class="card" hidden>
+      <div id="custId" class="code"></div>
+      <div id="stamps" class="stamps"></div>
+      <div class="stats">
+        <span>الأختام: <b id="count"></b></span>
+        <span>الهدايا: <b id="total"></b></span>
+        <span>آخر زيارة: <b id="last"></b></span>
+      </div>
+      <div class="stack">
+        <button id="addBtn" type="button">+ إضافة ختم</button>
+        <button id="redeemBtn" type="button" class="gold">🎁 صرف الهدية وتصفير العداد</button>
+        <button id="nextBtn" type="button" class="ghost">زبون آخر</button>
+      </div>
+    </section>
+
+    <button id="logout" type="button" class="ghost" style="color:var(--cream)">خروج</button>
+  </div>
+</main>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script type="module" src="js/cashier.js"></script>
+</body>
+</html>

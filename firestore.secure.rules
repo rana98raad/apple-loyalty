@@ -1,0 +1,37 @@
+// قواعد التشغيل الفعلي (cashierMode: "firebase")
+// الأختام لا يغيّرها إلا حساب مسجل في المجموعة cashiers (تُنشأ يدوياً من Console).
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /customers/{id} {
+      function cashier() {
+        return request.auth != null
+          && exists(/databases/$(database)/documents/cashiers/$(request.auth.uid));
+      }
+      function data() { return request.resource.data; }
+      function shape() {
+        return data().keys().hasOnly(['stamps', 'totalRedeemed', 'lastVisit', 'createdAt'])
+          && data().keys().hasAll(['stamps', 'totalRedeemed', 'lastVisit', 'createdAt']);
+      }
+      function addOne() {
+        return data().stamps == resource.data.stamps + 1 && data().stamps <= 7
+          && data().totalRedeemed == resource.data.totalRedeemed;
+      }
+      function redeemGift() {
+        return resource.data.stamps >= 7 && data().stamps == 0
+          && data().totalRedeemed == resource.data.totalRedeemed + 1;
+      }
+
+      allow get: if true;
+      allow list, delete: if false;
+      allow create: if shape()
+        && id.matches('^[A-Z]{2}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$')
+        && data().stamps == 0 && data().totalRedeemed == 0
+        && data().lastVisit == null && data().createdAt == request.time;
+      allow update: if cashier() && shape()
+        && data().createdAt == resource.data.createdAt
+        && data().lastVisit == request.time
+        && (addOne() || redeemGift());
+    }
+  }
+}

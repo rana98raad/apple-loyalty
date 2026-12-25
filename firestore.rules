@@ -1,0 +1,34 @@
+// قواعد التجربة (cashierMode: "pin") — ليست آمنة للتشغيل الفعلي:
+// أي شخص يعرف رقم بطاقته يستطيع إضافة أختام لنفسه. تتوقف الكتابة في 2027-01-24.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /customers/{id} {
+      function open() { return request.time < timestamp.date(2027, 1, 24); }
+      function data() { return request.resource.data; }
+      function shape() {
+        return data().keys().hasOnly(['stamps', 'totalRedeemed', 'lastVisit', 'createdAt'])
+          && data().keys().hasAll(['stamps', 'totalRedeemed', 'lastVisit', 'createdAt']);
+      }
+      function addOne() {
+        return data().stamps == resource.data.stamps + 1 && data().stamps <= 7
+          && data().totalRedeemed == resource.data.totalRedeemed;
+      }
+      function redeemGift() {
+        return resource.data.stamps >= 7 && data().stamps == 0
+          && data().totalRedeemed == resource.data.totalRedeemed + 1;
+      }
+
+      allow get: if true;
+      allow list, delete: if false;
+      allow create: if open() && shape()
+        && id.matches('^[A-Z]{2}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$')
+        && data().stamps == 0 && data().totalRedeemed == 0
+        && data().lastVisit == null && data().createdAt == request.time;
+      allow update: if open() && shape()
+        && data().createdAt == resource.data.createdAt
+        && data().lastVisit == request.time
+        && (addOne() || redeemGift());
+    }
+  }
+}
