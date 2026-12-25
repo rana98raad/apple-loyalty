@@ -1,0 +1,31 @@
+:root{--primary:#7a0c14;--primary-dark:#4a060b;--gold:#d4a93c;--cream:#fdf7ea;--ink:#2b1a12}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--primary-dark);color:var(--ink);min-height:100vh;line-height:1.6}
+main{max-width:430px;margin:0 auto;padding:16px;display:grid;gap:14px}
+header{text-align:center;color:var(--gold);padding-top:8px}
+header h1{font-size:1.7rem}
+header p{color:var(--cream);opacity:.85;font-size:.95rem}
+.card{background:var(--cream);border-radius:20px;padding:18px;border:2px solid var(--gold);box-shadow:0 10px 30px #0006;text-align:center}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 12px}
+.slot{aspect-ratio:1;border-radius:50%;border:2px dashed var(--gold);display:grid;place-items:center;font-size:1.1rem;color:#a58a45}
+.slot.last{font-size:1.4rem}
+.slot.filled{border:2px solid var(--primary);background:#fff;font-size:1.8rem;box-shadow:inset 0 0 0 3px var(--gold)}
+.status{font-weight:700;color:var(--primary)}
+.qr{width:min(260px,100%);margin:0 auto;background:#fff;padding:14px;border-radius:14px}
+.qr svg{display:block;width:100%;height:auto}
+.code{direction:ltr;font-family:ui-monospace,monospace;font-weight:700;letter-spacing:1px;margin-top:8px;user-select:all}
+.muted{font-size:.85rem;opacity:.7}
+.banner{border-radius:12px;padding:10px 14px;font-weight:700;text-align:center;background:#fff3cd;color:#664d03}
+.banner.ok{background:#d9f2df;color:#14532d}
+.banner.err{background:#fde2e1;color:#8a1c17}
+.ready{background:var(--gold);border-radius:12px;padding:10px;font-weight:700;margin-bottom:10px}
+button,input{font:inherit;border-radius:12px;padding:13px;width:100%}
+input{border:2px solid var(--gold);background:#fff;text-align:center;direction:ltr}
+button{border:0;background:var(--primary);color:#fff;font-weight:700;cursor:pointer}
+button.gold{background:var(--gold);color:var(--primary-dark)}
+button.ghost{background:transparent;border:2px solid var(--gold);color:inherit}
+button:disabled{opacity:.4;cursor:not-allowed}
+.stack{display:grid;gap:10px}
+.stats{display:flex;justify-content:space-around;gap:8px;margin:8px 0 12px;font-size:.9rem}
+#reader{overflow:hidden;border-radius:12px}
+[hidden]{display:none!important}
