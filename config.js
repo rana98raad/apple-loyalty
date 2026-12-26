@@ -20,7 +20,7 @@ export default {
   // "pin"      : للتجربة فقط. الرمز أدناه مكشوف لأي شخص يفتح هذا الملف.
   // "firebase" : للبيع والتشغيل الفعلي. الكاشير يكتب كلمة مرور حساب Firebase.
   cashierMode: "pin",
-  cashierPin: "1234",             // يُستعمل في وضع "pin" فقط
+  cashierPin: "199315",             // يُستعمل في وضع "pin" فقط
   cashierEmail: "cashier@example.com", // يُستعمل في وضع "firebase" فقط
 
   firebaseConfig: {
