@@ -1,5 +1,5 @@
 // ارفع الرقم عند كل تحديث للملفات
-const VERSION = "loyalty-v1";
+const VERSION = "loyalty-v2";
 const SHELL = [
   "./", "index.html", "cashier.html", "config.js", "manifest.json", "css/style.css",
   "js/common.js", "js/customer.js", "js/cashier.js", "js/db.js", "vendor/qrcode.mjs",
