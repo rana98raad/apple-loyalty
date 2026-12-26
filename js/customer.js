@@ -1,5 +1,5 @@
 import config from "../config.js";
-import qrcode from "../vendor/qrcode.mjs";
+import qrcode from "./qrcode.mjs";
 import { applyTheme, renderStamps, generateId, normalizeId } from "./common.js";
 
 const $ = (id) => document.getElementById(id);
@@ -76,7 +76,3 @@ async function sync() {
     banner(STALE);
   }
 }
-
-window.addEventListener("online", () => (started ? banner("") : sync()));
-window.addEventListener("offline", () => banner(STALE));
-sync();
